@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bappaditya Ghosh - Electronics Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        // --- Single Place Theme Configuration (CRITICAL) ---
+        // This is the primary definition of THEME_CONFIG
+        const THEME_CONFIG = {
+            darkModeClass: 'dark', // The class added to the <html> tag for dark mode
+            localStorageKey: 'theme-preference', // The key used to save the preference
+            lightThemeValue: 'light',
+            darkThemeValue: 'dark',
+            // Use a clean sans-serif font to match the new CV's style
+            primaryFont: 'Arial, "Helvetica Neue", sans-serif', 
+        };
+        // ---------------------------------------------------
+        
+        // Configure Tailwind for Dark Mode (class strategy) 
+        tailwind.config = {
+            darkMode: 'class', 
+        }
+    </script>
+    
+    <style>
+        /* --- FONT & BASE STYLES --- */
+        /* Use CSS Variable for font based on THEME_CONFIG */
+        :root {
+            --primary-font: 'Arial', "Helvetica Neue", sans-serif; 
+            /* Default scale for the hero background image */
+            --bg-scale: 1.1; 
+        }
+        body {
+            font-family: var(--primary-font);
+        }
+
+        /* Custom CSS for the static background image (replaces three-canvas) */
+        #page-background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Place behind all content */
+            display: block;
+            /* Placeholder URL for an electronics background */
+            background-image: url('circuit.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1; /* Subtle in light mode */
+            transition: opacity 0.5s;
+        }
+        
+        /* Dark mode override for the background image */
+        html.dark #page-background-image {
+            opacity: 0.15; /* Slightly more visible in dark mode */
+            filter: grayscale(0.5); /* Mute colors slightly in dark mode */
+        }
+        
+        /* Custom scrollbar styling for a cleaner look */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        /* Scrollbar thumb color adapts to theme */
+        body::-webkit-scrollbar-thumb {
+            background-color: #3b82f6; 
+            border-radius: 4px;
+        }
+        html.dark body::-webkit-scrollbar-track {
+            background: #000000; /* Black track in dark mode */
+        }
+        html:not(.dark) body::-webkit-scrollbar-track {
+            background: #f3f4f6; /* Light grey track in light mode */
+        }
+        
+        /* Style for the content containers - Adjusted for dark/light mode transition */
+        .content-section {
+            /* Light Mode Default: White with slight transparency, light border */
+            background-color: rgba(255, 255, 255, 0.95); 
+            border: 1px solid #d1d5db; 
+            
+            backdrop-filter: blur(5px);
+            transition: background-color 0.5s, border-color 0.5s;
+        }
+        
+        /* Dark mode specific override for content section */
+        html.dark .content-section {
+            /* Dark Mode: Darker Grey backdrop with slight transparency, dark border */
+            background-color: rgba(31, 41, 55, 0.95); 
+            border: 1px solid #374151; 
+        }
+
+        /* Hero Background Styling */
+        #hero-with-image {
+            /* Using a placeholder electronics-themed image */
+            background-image: url('electronics_content.png'); 
+            background-color: #0d1217; 
+            background-size: cover;
+            background-position: center 30%; 
+            transform: scale(var(--bg-scale));
+            transition: transform 0.1s linear; 
+        }
+
+        /* Overlay opacity control - adapts for contrast */
+        #hero-with-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Lighter overlay in light mode, darker in dark mode for image contrast */
+            background-color: rgba(255, 255, 255, 0.3); 
+            z-index: 1; 
+            transition: background-color 0.5s;
+        }
+        
+        html.dark #hero-with-image::before {
+            background-color: rgba(0, 0, 0, 0.6); /* Use black/dark overlay for image contrast in dark mode */
+        }
+
+        /* Hero container styling */
+        .hero-container {
+            position: relative;
+            height: 55vh; 
+            overflow: hidden; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            text-align: center;
+        }
+
+        #hero-content {
+            z-index: 2; /* Ensure content is above the overlay */
+        }
+        
+        /* Custom styling for achievement cards in the carousel */
+        .achievement-card {
+            /* Light Mode Default */
+            padding: 1.5rem;
+            min-height: 20rem; /* Ensures consistent card height */
+            display: flex;
+            flex-direction: column;
+            background-color: #f3f4f6; 
+            border: 1px solid #d1d5db; 
+            transition: background-color 0.5s, border-color 0.5s;
+        }
+        
+        /* Dark Mode Override */
+        html.dark .achievement-card {
+            background-color: #1F2937; 
+            border: 1px solid #374151; 
+        }
+        
+    </style>
+</head>
+
+<body class="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-50 transition-colors duration-500">
+
+    <div id="page-background-image"></div>
+
+    <div id="content-wrapper" class="relative z-10 min-h-screen">
+        
+        <header class="sticky top-0 shadow-xl py-4 px-6 md:px-12 z-50 backdrop-blur-md 
+                       bg-white/90 dark:bg-gray-800/90 
+                       border-b border-gray-200 dark:border-gray-700 transition-colors duration-500">
+            <nav class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="bappa_photo.png" alt="Bappaditya Ghosh Profile Picture" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/40x40/3b82f6/ffffff?text=BG'"
+                         class="w-10 h-10 rounded-full object-cover border-2 border-blue-400 shadow-md">
+                    
+                    <h1 class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 tracking-wide transition-colors">Bappaditya Ghosh</h1>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="space-x-4 hidden sm:flex">
+                        <a href="#about" class="text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Summary</a>
+						<a href="#projects" class="text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Achievements</a>
+                        <a href="#experience" class="text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Experience</a>                        
+                        <a href="#education" class="text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Education</a>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <button id="light-theme-btn"
+                            aria-label="Activate Light Theme"
+                            class="p-2 rounded-full transition-all duration-300
+                                    bg-gray-200 hover:bg-gray-300 text-yellow-600
+                                    dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-gray-400
+                                    shadow-md focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                        </button>
+
+                        <button id="dark-theme-btn"
+                            aria-label="Activate Dark Theme"
+                            class="p-2 rounded-full transition-all duration-300
+                                    bg-gray-200 hover:bg-gray-300 text-blue-600
+                                    dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-blue-400
+                                    shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="hero-container">
+            <div id="hero-with-image" class="absolute inset-0"></div> 
+            <div id="hero-content" class="content-section p-8 sm:p-12 rounded-xl shadow-2xl max-w-4xl relative">
+                <h2 class="text-4xl sm:text-6xl font-bold mb-4 tracking-tight text-gray-800 dark:text-gray-50 transition-colors">Electronics Engineer</h2>
+                
+                <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-8 transition-colors">
+                    14 years in Product Manufacturing, Production Planning, Quality Assurance, and Product Management.
+                </p>
+                <a href="#projects" class="inline-block px-8 py-3 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition transform hover:scale-105">View Key Achievements</a>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 px-6 md:px-12 max-w-6xl mx-auto">
+            <div class="content-section p-8 md:p-16 rounded-xl shadow-2xl">
+                <h3 class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-6 border-b border-blue-500 dark:border-blue-700 pb-2 transition-colors">Summary & Strategic Focus</h3>
+                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed transition-colors">
+                    A competent professional with 14 years of experience in product manufacturing, production planning, quality assurance, and technical content development. Skilled in analysing customer input drawings, feasibility studies, and proposing cost-effective solutions. Proven expertise in BOM creation, routing, codification, and CFT leadership for efficient product development. Proficient in ERP (Oracle Fusion Cloud), ISO 9001:2015 compliance, and quality assurance. Experienced in technical marketing, creating technical articles, whitepapers, eBooks, and guides. Adept at prototype development, translating complex concepts into user-friendly manuals and resources.
+                </p>
+                <div class="mt-10">
+                    <h4 class="text-3xl font-semibold text-gray-900 dark:text-white mb-4 transition-colors">Core Competencies:</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-lg shadow-md border-t-2 border-yellow-500 bg-gray-200 dark:bg-gray-800 transition-colors">
+                            <p class="font-bold text-lg text-yellow-600 dark:text-yellow-400 transition-colors">Management & Planning</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 transition-colors">Production Planning, RFQ Management, NPI, Project Lifecycle Mgmt, Floor Management</p>
+                        </div>
+                        <div class="p-4 rounded-lg shadow-md border-t-2 border-red-500 bg-gray-200 dark:bg-gray-800 transition-colors">
+                            <p class="font-bold text-lg text-red-600 dark:text-red-400 transition-colors">Technical Expertise</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 transition-colors">BOM/Codification, Wire/Connector Assembly, Process Optimization, ERP (Oracle), AutoCAD</p>
+                        </div>
+                        <div class="p-4 rounded-lg shadow-md border-t-2 border-green-500 bg-gray-200 dark:bg-gray-800 transition-colors">
+                            <p class="font-bold text-lg text-green-600 dark:text-green-400 transition-colors">Quality & Compliance</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 transition-colors">Quality Engineering, RCA, ISO 9001:2015, RoHS & REACH, Field Failure Reduction</p>
+                        </div>
+                        <div class="p-4 rounded-lg shadow-md border-t-2 border-purple-500 bg-gray-200 dark:bg-gray-800 transition-colors">
+                            <p class="font-bold text-lg text-purple-600 dark:text-purple-400 transition-colors">Leadership & Content</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 transition-colors">Team Handling, Cross-Functional Collaboration, Content Strategy & SEO, Team Building</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+		
+		
+		<section id="projects" class="py-24 px-6 md:px-12 max-w-6xl mx-auto">
+            <div class="content-section p-8 md:p-16 rounded-xl shadow-2xl">
+                <h3 class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-8 border-b border-blue-500 dark:border-blue-700 pb-2 transition-colors">Key Achievements & Impact</h3>
+                
+                <div id="carousel-container" class="relative">
+                    
+                    <button id="prev-achievement" class="absolute z-30 top-1/2 -left-4 transform -translate-y-1/2 p-3 bg-blue-600 dark:bg-blue-700 rounded-full shadow-lg hover:bg-blue-700 dark:hover:bg-blue-800 disabled:opacity-50 transition" onclick="moveSlider(-1)">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button id="next-achievement" class="absolute z-30 top-1/2 -right-4 transform -translate-y-1/2 p-3 bg-blue-600 dark:bg-blue-700 rounded-full shadow-lg hover:bg-blue-700 dark:hover:bg-blue-800 disabled:opacity-50 transition" onclick="moveSlider(1)">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                    
+                    <div id="achievement-viewport" class="overflow-hidden">
+                        
+                        <div id="achievement-track" class="flex items-stretch transition-transform duration-500">
+                            
+                            <div class="card-slide w-full md:w-1/2 flex-shrink-0 p-2">
+                                <div class="achievement-card hover:border-blue-500 transition">
+                                    <div class="flex-grow"> 
+                                        <h4 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2 flex items-center transition-colors">
+                                             <svg class="w-6 h-6 mr-2 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                                             ERP (Oracle) Implementation
+                                        </h4>
+                                        <p class="text-gray-600 dark:text-gray-400 mb-4 transition-colors">
+                                            Implemented ERP (Oracle Fusion Cloud) for BOM and routing management, streamlining documentation and workflow integration.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-slide w-full md:w-1/2 flex-shrink-0 p-2">
+                                <div class="achievement-card hover:border-blue-500 transition">
+                                    <div class="flex-grow"> 
+                                        <h4 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2 flex items-center transition-colors">
+                                             <svg class="w-6 h-6 mr-2 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-2.485 0-4.5 2.015-4.5 4.5s2.015 4.5 4.5 4.5 4.5-2.015 4.5-4.5-2.015-4.5-4.5-4.5zm0 0V5m0 3v4.5m-4.5 0h9m0 0H8m4.5 0c.276 0 .5-.224.5-.5s-.224-.5-.5-.5-.5.224-.5.5.224.5.5.5z"></path></svg>
+                                             15% Cost Savings Initiative
+                                        </h4>
+                                        <p class="text-gray-600 dark:text-gray-400 mb-4 transition-colors">
+                                            Led a cost-reduction initiative that optimized material selection, resulting in 15% cost savings in wire and connector procurement.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+							
+							<div class="card-slide w-full md:w-1/2 flex-shrink-0 p-2">
+							  <div class="achievement-card hover:border-blue-500 transition">
+								<div class="flex-grow">
+								  <h4 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2 flex items-center transition-colors">
+                                    <svg class="w-6 h-6 mr-2 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+									30% Cycle Time Reduction
+								  </h4>
+								  <p class="text-gray-600 dark:text-gray-400 mb-4 transition-colors">
+									Successfully transitioned multiple prototype designs into full-scale production, reducing design iteration cycles by 30%.
+								  </p>
+								</div>
+							  </div>
+							</div>
+                            
+                            <div class="card-slide w-full md:w-1/2 flex-shrink-0 p-2">
+                                <div class="achievement-card hover:border-blue-500 transition">
+                                    <div class="flex-grow">
+                                         <h4 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2 flex items-center transition-colors">
+                                            <svg class="w-6 h-6 mr-2 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2-6H3m18 6h-2m2-6h-2M5 15H3m2 6H3m18-6h-2m2 6h-2m-7-3a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                            Custom Wire Harness Solutions
+                                        </h4>
+                                        <p class="text-gray-600 dark:text-gray-400 mb-4 transition-colors">
+                                            Designed and developed custom wire harness solutions, improving electrical performance and mechanical durability in high-reliability applications.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-24 px-6 md:px-12 max-w-6xl mx-auto">
+            <div class="content-section p-8 md:p-16 rounded-xl shadow-2xl">
+                <h3 class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-8 border-b border-blue-500 dark:border-blue-700 pb-2 transition-colors">Professional Experience</h3>
+                
+                <div class="space-y-12 text-gray-700 dark:text-gray-300 transition-colors">
+
+                    <div class="border-l-4 border-blue-600 pl-6">
+					  <div class="flex justify-between items-start">
+						<h4 class="text-2xl font-semibold text-gray-900 dark:text-white transition-colors">TECHNICAL CONTENT WRITER</h4>
+						<p class="text-sm text-gray-500 dark:text-gray-400 font-medium transition-colors">SEP 2023 – CURRENT</p>
+					  </div>
+					  <p class="text-blue-600 dark:text-blue-400 text-lg mb-4 transition-colors">ELEMENT14 INDIA PVT LTD</p>
+
+					  <ul class="list-disc list-inside mt-2 space-y-3 ml-4 text-gray-700 dark:text-gray-300 transition-colors">
+						<li>Proficient in developing content aligned with industry trends and SEO practices to drive engagement, visibility, and thought leadership within technical communities.</li>
+						<li>Translated complex engineering concepts into user-friendly technical documentation, including whitepapers, guides, and datasheets.</li>
+						<li>Collaborated with cross-functional teams to ensure content accuracy, relevance, and market alignment.</li>
+					  </ul>
+					</div>
+
+                    <div class="border-l-4 border-blue-600 pl-6">
+					  <div class="flex justify-between items-start">
+						<h4 class="text-2xl font-semibold text-gray-900 dark:text-white transition-colors">SENIOR MANAGER – ELECTRONICS MANUFACTURING & PRODUCT MANAGEMENT</h4>
+						<p class="text-sm text-gray-500 dark:text-gray-400 font-medium transition-colors">SEP 2010 – AUG 2023</p>
+					  </div>
+					  <p class="text-blue-600 dark:text-blue-400 text-lg mb-4 transition-colors">SONODYNE TECHNOLOGIES PVT LTD</p>
+
+					  <p class="font-semibold text-gray-900 dark:text-white transition-colors mt-4">Product Design & Feasibility Analysis:</p>
+					  <ul class="list-disc list-inside mt-2 space-y-3 ml-4 text-gray-700 dark:text-gray-300 transition-colors">
+						<li>Conducted Product Design & Feasibility Analysis, evaluating customer drawings and impact studies.</li>
+						<li>Managed New Product Introduction (NPI) & Pilot Run Execution, overseeing BOM creation and routing.</li>
+                      </ul>
+
+					  <p class="font-semibold text-gray-900 dark:text-white transition-colors mt-4">Prototype Development & Management:</p>
+					  <ul class="list-disc list-inside mt-2 space-y-3 ml-4 text-gray-700 dark:text-gray-300 transition-colors">
+						<li>Led engineering teams in translating design requirements into prototype builds, overseeing material procurement, and ensuring the timely availability of raw materials.</li>
+						<li>Managed cross-functional coordination for prototype development, including Product Folder creation, BOM preparation, datasheets, and electrical testing procedures.</li>
+						<li>Created, modified, and managed BOMs within Oracle Fusion Cloud ERP, optimizing product lifecycle management and workflow efficiency.</li>
+					  </ul>
+                      
+                      <p class="font-semibold text-gray-900 dark:text-white transition-colors mt-4">Quality, Standards & Compliance:</p>
+					  <ul class="list-disc list-inside mt-2 space-y-3 ml-4 text-gray-700 dark:text-gray-300 transition-colors">
+						<li>Ensuring adherence to ISO QMS standards & maintaining all related documents. Successfully implemented ISO 9001:2008 & ISO 9001:2015 QMS standards.</li>
+                        <li>In-depth understanding of product validation processes for audio products, including instrument calibration procedures and adherence to industry standards (RoHS, REACH, CE, NEMA, UL).</li>
+                        <li>Spearheaded the development and implementation of standardized criteria across all products, utilizing pictographic charts, SOPs, manuals, and work instructions.</li>
+                        <li>Consistently maintained 99% customer satisfaction and test yield performance over the past five years.</li>
+					  </ul>
+
+					  <p class="font-semibold text-gray-900 dark:text-white transition-colors mt-4">Supplier & Team Collaboration:</p>
+					  <ul class="list-disc list-inside mt-2 space-y-3 ml-4 text-gray-700 dark:text-gray-300 transition-colors">
+						<li>Experienced in supplier engagement and vendor management, handling follow-ups, escalation calls, quality control, shipment tracking, and negotiations.</li>
+                        <li>Proven expertise in collaborating with engineering, product, and marketing teams to ensure content accuracy, technical relevance, and strategic alignment.</li>
+					  </ul>
+					</div>
+
+                </div>
+            </div>
+        </section>
+        
+        <section id="education" class="py-24 px-6 md:px-12 max-w-6xl mx-auto">
+             <div class="content-section p-8 md:p-16 rounded-xl shadow-2xl">
+                <h3 class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-8 border-b border-blue-500 dark:border-blue-700 pb-2 transition-colors">Education, Certifications & Interests</h3>
+                <div class="grid md:grid-cols-2 gap-12 text-gray-700 dark:text-gray-300 transition-colors">
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-2xl font-semibold text-gray-900 dark:text-white transition-colors mb-4">Academic Background</h4>
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-lg border-l-4 border-yellow-500 bg-gray-200 dark:bg-gray-800 transition-colors">
+                                    <p class="text-xl font-bold text-gray-900 dark:text-white transition-colors">B.Tech in Electronics & Communication</p>
+                                    <p class="text-lg text-gray-700 dark:text-gray-300 transition-colors">WBUT University</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 transition-colors">Graduated 2010</p>
+                                </div>
+                                <div class="p-4 rounded-lg border-l-4 border-yellow-500 bg-gray-200 dark:bg-gray-800 transition-colors">
+                                    <p class="text-xl font-bold text-gray-900 dark:text-white transition-colors">Higher Secondary Education</p>
+                                    <p class="text-lg text-gray-700 dark:text-gray-300 transition-colors">WBCHSE</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 transition-colors">Completed 2005</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-2xl font-semibold text-gray-900 dark:text-white transition-colors mb-4">Certifications</h4>
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-lg border-l-4 border-green-500 bg-gray-200 dark:bg-gray-800 transition-colors">
+                                    <p class="text-xl font-bold text-gray-900 dark:text-white transition-colors">ISO 9001:2015 LEAD AUDITOR</p>
+                                    <p class="text-lg text-gray-700 dark:text-gray-300 transition-colors">BSI (IRCA Certified)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-2xl font-semibold text-gray-900 dark:text-white transition-colors mb-4">Personal Interests</h4>
+                        <div class="space-y-4 text-lg">
+                            <p class="flex items-center"><span class="text-blue-600 dark:text-blue-400 mr-3 text-2xl">📚</span> Reading Stories & Novels</p>
+                            <p class="flex items-center"><span class="text-blue-600 dark:text-blue-400 mr-3 text-2xl">🎵</span> Listening to Traditional & Cinematic Music</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-gray-200 dark:bg-gray-900 text-center py-8 mt-12 border-t border-gray-300 dark:border-gray-700 transition-colors">
+            <p class="text-gray-600 dark:text-gray-500 text-sm transition-colors">&copy; <span id="current-year"></span> Bappaditya Ghosh Portfolio. </p>
+            <div class="mt-4 space-x-4 text-gray-600 dark:text-gray-400 transition-colors">
+                <a href="mailto:bappa.ec@gmail.com" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Email</a>
+                <a href="tel:+919051301416" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Phone</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // NOTE: The THEME_CONFIG is declared once in the <head> script block and is globally available.
+        
+        const htmlEl = document.documentElement; // Target the <html> element for Tailwind dark mode
+        
+        // --- THEME LOGIC (Simplified) ---
+        
+        /**
+         * Applies the specified theme to the document and persists the preference.
+         * @param {'light'|'dark'} theme - The theme to apply.
+         */
+        window.applyTheme = function(theme) {
+            const isDark = theme === THEME_CONFIG.darkThemeValue;
+            
+            // 1. Update the <html> element class
+            if (isDark) {
+                htmlEl.classList.add(THEME_CONFIG.darkModeClass);
+            } else {
+                htmlEl.classList.remove(THEME_CONFIG.darkModeClass);
+            }
+            
+            // 2. Persist to localStorage
+            localStorage.setItem(THEME_CONFIG.localStorageKey, theme);
+            
+            // 3. Update CSS Variable for Font
+            document.documentElement.style.setProperty('--primary-font', THEME_CONFIG.primaryFont);
+        }
+
+        /**
+         * Initializes the theme on page load based on user preference or a dark default.
+         */
+        function initializeTheme() {
+            const storedTheme = localStorage.getItem(THEME_CONFIG.localStorageKey);
+            
+            // Default to dark mode if no preference is saved
+            const defaultTheme = THEME_CONFIG.darkThemeValue;
+
+            // Apply stored theme, otherwise apply the default dark theme
+            const initialTheme = storedTheme || defaultTheme;
+                                 
+            applyTheme(initialTheme);
+            return initialTheme;
+        }
+        
+        // --- CAROUSEL LOGIC (Copied from template) ---
+        let currentSlide = 0;
+        let track, slides, prevBtn, nextBtn; 
+        
+        function setupCarouselElements() {
+             track = document.getElementById('achievement-track');
+             slides = document.querySelectorAll('.card-slide');
+             prevBtn = document.getElementById('prev-achievement');
+             nextBtn = document.getElementById('next-achievement');
+             
+             // Ensure buttons are attached after initialization
+             if (prevBtn && nextBtn) {
+                 prevBtn.onclick = () => moveSlider(-1);
+                 nextBtn.onclick = () => moveSlider(1);
+             }
+        }
+
+        function getSlideMetrics() {
+            const numSlides = slides ? slides.length : 0;
+            const isDesktop = window.innerWidth >= 768;
+            // On desktop, show 2 slides at once. On mobile, show 1.
+            const visibleSlides = isDesktop ? 2 : 1; 
+            // Max index we can scroll to (e.g., 4 slides, 2 visible -> max index is 2)
+            const maxSlide = numSlides > visibleSlides ? numSlides - visibleSlides : 0; 
+            return { numSlides, maxSlide, visibleSlides };
+        }
+
+        function updateCarousel() {
+            if (!track || !slides || slides.length === 0) return;
+            
+            const { numSlides, maxSlide, visibleSlides } = getSlideMetrics();
+            
+            // Keep currentSlide within valid boundaries
+            currentSlide = Math.max(0, Math.min(currentSlide, maxSlide));
+
+            // Calculate translation percentage
+            // If 1 visible slide, 100% per slide. If 2 visible slides, 50% per slide.
+            const translatePercentage = (currentSlide * 100) / (visibleSlides === 2 ? 2 : 1);
+            
+            track.style.transform = `translateX(-${translatePercentage}%)`;
+
+            // Update button states
+            if (prevBtn && nextBtn) {
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide >= maxSlide;
+            }
+        }
+        
+        function moveSlider(direction) {
+            const { maxSlide } = getSlideMetrics();
+            let newSlide = currentSlide + direction;
+            currentSlide = Math.max(0, Math.min(newSlide, maxSlide));
+            updateCarousel();
+        }
+        
+        window.moveSlider = moveSlider; 
+        
+        // --- SCROLL EFFECT IMPLEMENTATION (Copied from template) ---
+        const heroSection = document.querySelector('.hero-container');
+        const root = document.documentElement;
+
+        function updateBackgroundScale() {
+            if (!heroSection) return;
+            const scrollY = window.scrollY;
+            const heroHeight = heroSection.offsetHeight;
+            
+            let scrollProgress = Math.min(1, scrollY / heroHeight); 
+            
+            const minScale = 0.9;
+            const maxScale = 1.1;
+            const scaleRange = maxScale - minScale;
+            
+            const newScale = maxScale - (scaleRange * scrollProgress); 
+            
+            root.style.setProperty('--bg-scale', newScale.toFixed(4));
+        }
+
+        window.addEventListener('scroll', updateBackgroundScale);
+        
+        // --- RESIZE HANDLER (Simplified) ---
+        function onWindowResize() {
+            updateCarousel(); 
+        }
+        
+        // --- MAIN INITIALIZATION ---
+        function initAll() {
+            // 1. Setup carousel elements first
+            setupCarouselElements();
+            
+            // 2. Initialize Theme
+            const initialTheme = initializeTheme();
+            
+            // 3. Initialize DOM elements and Event Listeners
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            const lightBtn = document.getElementById('light-theme-btn');
+            const darkBtn = document.getElementById('dark-theme-btn');
+
+            // Attach event listeners
+            if (lightBtn && darkBtn) {
+                lightBtn.addEventListener('click', () => {
+                    applyTheme(THEME_CONFIG.lightThemeValue);
+                });
+
+                darkBtn.addEventListener('click', () => {
+                    applyTheme(THEME_CONFIG.darkThemeValue);
+                });
+            }
+            
+            // 4. Add window resize listener
+            window.addEventListener('resize', onWindowResize);
+            
+            // 5. Run initial UI updates
+            updateBackgroundScale();
+            updateCarousel(); 
+        }
+
+        window.onload = initAll;
+    </script>
+</body>
+</html>
